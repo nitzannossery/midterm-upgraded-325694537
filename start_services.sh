@@ -5,7 +5,11 @@ echo "🚀 Starting Financial Multi-Agent System Services..."
 echo ""
 
 # Set environment variables
-export GOOGLE_API_KEY=AIzaSyBLfAQj_ZhK7bnyGBHPs-UCTSbklgk-5NM
+if [ -z "${GOOGLE_API_KEY:-}" ]; then
+  echo "GOOGLE_API_KEY is not set. Run: export GOOGLE_API_KEY=<your key>" >&2
+  exit 1
+fi
+export GOOGLE_API_KEY
 export GOOGLE_MODEL=gemini-2.5-flash
 export UI_MODE=live
 export ENABLE_RETRIEVAL=true
